@@ -1,6 +1,7 @@
 .DS_Store
 CNAME
 apple-touch-icon.png
+coming-from-manim/index.html
 css/site.css
 docs/anim.html
 docs/color.html
@@ -109,6 +110,7 @@ media/generated/04-parallel-a7faf50911669e66.mp4
 media/generated/04-parallel-ab0464d8ae8df8ae.mp4
 media/generated/06-advanced-271b6c30b2aa6443.png
 media/generated/06-advanced-b3497105cd5ec0e7.mp4
+media/generated/coming-from-manim-527335a4ea78ec6b.mp4
 media/generated/doc-anim-bend-1-3c2294345d7286c7.mp4
 media/generated/doc-anim-fade-1-de682de42134d89f.mp4
 media/generated/doc-anim-grow-1-a2aa5ba2814a6dbb.mp4
@@ -187,4 +189,5 @@ media/generated/gallery-16-lorenz-attractor-80148904ed3ce483.mp4
 media/generated/gallery-17-circular-pattern-75f4e9890ba90ba6.png
 media/generated/home-monocurl-title-69e3be7260301ad6.mp4
 robots.txt
+sitemap.xml
 video/interactive-development.mp4

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Monocurl for Manim users: how Scene, Mobject, self.play, Transform, ValueTracker and manim-slides map to Monocurl, a free Manim alternative with live preview and built-in slides.">
+  <meta name="robots" content="index,follow">
+  <title>Coming from Manim | Monocurl</title>
+  <link rel="canonical" href="https://www.monocurl.com/coming-from-manim/">
+  <meta property="og:site_name" content="Monocurl">
+  <meta property="og:title" content="Coming from Manim | Monocurl">
+  <meta property="og:description" content="Monocurl for Manim users: how Scene, Mobject, self.play, Transform, ValueTracker and manim-slides map to Monocurl, a free Manim alternative with live preview and built-in slides.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.monocurl.com/coming-from-manim/">
+  <meta property="og:image" content="https://www.monocurl.com/img/home/monocurl-editor.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Coming from Manim | Monocurl">
+  <meta name="twitter:description" content="Monocurl for Manim users: how Scene, Mobject, self.play, Transform, ValueTracker and manim-slides map to Monocurl, a free Manim alternative with live preview and built-in slides.">
+  <meta name="twitter:image" content="https://www.monocurl.com/img/home/monocurl-editor.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/site.css">
+  <script defer src="/js/i18n.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Monocurl a fork of Manim?","acceptedAnswer":{"@type":"Answer","text":"No. Monocurl is written from scratch in Rust, with its own language, editor and renderer. It shares Manim's goal of making math animations with code."}},{"@type":"Question","name":"Can I use Python libraries in Monocurl?","acceptedAnswer":{"@type":"Answer","text":"No. Monocurl scenes are written in the Monocurl language, which is built for animation. If a scene depends on NumPy, SciPy or another Python package, Manim is the better fit."}},{"@type":"Question","name":"Does Monocurl replace manim-slides?","acceptedAnswer":{"@type":"Answer","text":"Slides are part of the language. Every slide block is a stop in presentation mode, and top-level params become sliders you can drag while presenting."}},{"@type":"Question","name":"Is Monocurl free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Monocurl is free and open source under the MIT license, and runs on macOS, Windows and Linux."}}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-325110115">
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-325110115');
+</script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <span data-language-picker></span>
+    <a class="brand" href="/">
+      <img src="/img/monocurl-1024.png" alt="">
+      <span>Monocurl</span>
+    </a>
+    <nav class="top-links" aria-label="primary">
+      <a  href="/" data-i18n="nav.home">Home</a>
+      <a  href="/gallery/" data-i18n="nav.gallery">Gallery</a>
+      <a class="active" href="/learn/00-overview.html" data-i18n="nav.learn">Learn</a>
+      <a  href="/docs/" data-i18n="nav.docs">Docs</a>
+    </nav>
+    <div class="top-actions">
+      <a class="social-link" href="https://discord.gg/7g94JR3SAD">Discord</a>
+      <a class="social-link" href="https://github.com/monocurl/monocurl">GitHub</a>
+      <a class="download-button" href="/download/" data-i18n="nav.download">Download</a>
+    </div>
+  </header>
+  <div class="app-frame">
+  <aside class="sidebar"><nav class="side-nav" aria-label="learn navigation"><p data-i18n="sidebar.learn">Learn</p><a  href="/learn/00-overview.html">Overview</a><a  href="/learn/01-language.html">Language Basics</a><a  href="/learn/02-meshes.html">Meshes And Operators</a><a  href="/learn/03-animation.html">Animation Basics</a><a  href="/learn/04-parallel.html">Parallel Animations</a><a  href="/learn/05-ai-development.html">AI Development</a><a  href="/learn/06-advanced.html">Advanced Topics</a></nav></aside>
+  <div class="page"><main class="content"><article class="prose lesson">
+  <p class="eyebrow">guide</p>
+  <h1 id="coming-from-manim"><a class="header" href="#coming-from-manim">Coming From Manim</a></h1><p>If you have made animations with Manim, either the Community Edition or 3Blue1Brown's ManimGL, most of what you know carries over to Monocurl. Both let you describe a math animation in code. The difference is that Monocurl is a desktop app with its own language: you see the scene update as you type, scrub through it on a timeline, and present it as slides without a plugin.</p><p>Monocurl is not a fork of Manim. It is written from scratch in Rust and is free and open source under the MIT license. This page maps Manim concepts to their Monocurl counterparts so you can get started quickly.</p><h2 id="concepts-at-a-glance"><a class="header" href="#concepts-at-a-glance">Concepts At A Glance</a></h2><div class="table-scroll"><table class="prose-table"><thead><tr><th>Manim</th><th>Monocurl</th></tr></thead><tbody><tr><td><code>class MyScene(Scene)</code> with a <code>construct</code> method</td><td>a <code>.mcs</code> scene file: an init section, then <code>slide</code> blocks</td></tr><tr><td><code>manim -pql scene.py MyScene</code>, then open the video</td><td>live preview in the editor; scrub the timeline as you type</td></tr><tr><td><code>Mobject</code>, <code>VMobject</code></td><td>a mesh</td></tr><tr><td><code>VGroup(a, b, c)</code></td><td>a list of meshes, <code>[a, b, c]</code></td></tr><tr><td><code>self.add(m)</code></td><td><code>mesh m = ...</code> in init, or <code>play Set()</code></td></tr><tr><td><code>Create</code>, <code>Write</code></td><td><code>Write</code></td></tr><tr><td><code>FadeIn</code>, <code>FadeOut</code></td><td><code>Fade</code> (assign <code>[]</code> to a mesh to fade it out)</td></tr><tr><td><code>GrowFromCenter</code></td><td><code>Grow</code></td></tr><tr><td><code>Transform</code>, <code>ReplacementTransform</code></td><td><code>Trans</code></td></tr><tr><td><code>TransformMatchingTex</code>, <code>TransformMatchingShapes</code></td><td><code>TagTrans</code> with <code>tag{}</code> and <code>text_tag{}</code></td></tr><tr><td><code>m.animate.shift(RIGHT)</code></td><td><code>m = shift{1r} m</code>, then <code>play Lerp()</code></td></tr><tr><td><code>self.wait(1)</code></td><td><code>play Wait(1)</code></td></tr><tr><td>several animations in one <code>self.play</code>, <code>AnimationGroup</code></td><td><code>play [Write(1, [&amp;a]), Fade(1, [&amp;b])]</code></td></tr><tr><td><code>LaggedStart</code></td><td><code>LaggedMap</code>, or the <code>delay{}</code> operator</td></tr><tr><td><code>rate_func=smooth</code></td><td>a rate argument, as in <code>Lerp(1, smooth)</code></td></tr><tr><td><code>ValueTracker</code> with <code>always_redraw</code> or updaters</td><td>labeled arguments, or a <code>param</code> read with <code>$</code></td></tr><tr><td><code>Text</code>, <code>Tex</code>, <code>MathTex</code></td><td><code>Text</code>, <code>Latex</code>, <code>Tex</code></td></tr><tr><td><code>Axes</code>, <code>axes.plot(f)</code></td><td><code>Axis2d</code>, <code>ExplicitFunc</code></td></tr><tr><td><code>ThreeDScene</code>, <code>move_camera</code></td><td>every scene is 3D; set <code>camera</code> and <code>play CameraLerp(&amp;camera)</code></td></tr><tr><td><code>config.background_color</code></td><td><code>background = ...</code></td></tr><tr><td>manim-slides, <code>self.next_slide()</code></td><td>built-in: each <code>slide</code> is a stop in presentation mode</td></tr></tbody></table></div><h2 id="the-same-scene-in-both"><a class="header" href="#the-same-scene-in-both">The Same Scene In Both</a></h2><p>Here is a short Manim scene. A circle and a label appear, then the circle moves right and turns orange while the label changes from &quot;hello&quot; to &quot;world&quot;.</p><div class="code-shell" data-language="python"><button class="code-copy" type="button" data-copy-code data-i18n="copy.copy">Copy</button><pre class="code-block"><code>from manim import *
+
+class FirstScene(Scene):
+    def construct(self):
+        circle = Circle(radius=0.4, color=BLUE).shift(1.4 * LEFT)
+        label = Text(&quot;hello&quot;, font_size=28).next_to(circle, DOWN)
+        self.play(FadeIn(circle), Write(label))
+        self.next_section()
+        world = Text(&quot;world&quot;, font_size=28).move_to(label).shift(2.8 * RIGHT)
+        self.play(
+            circle.animate.shift(2.8 * RIGHT).set_color(ORANGE),
+            Transform(label, world),
+        )</code></pre></div><p>In Monocurl you declare each mesh once, with named arguments for the parts that will change. A later slide edits those arguments and a <code>play</code> statement animates the change.</p><figure class="scene-block">
+  <figcaption><span>video</span><b>coming-from-manim.mcl</b></figcaption>
+  <div class="scene-block-grid">
+    <div class="scene-media"><video controls muted src="/media/generated/coming-from-manim-527335a4ea78ec6b.mp4"></video></div>
+    <div class="code-shell" data-language="mcl"><button class="code-copy" type="button" data-copy-code data-i18n="copy.copy">Copy</button><pre class="code-block"><code><span class="mc-token mc-non-control-flow-keyword mc-token-slide">slide</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-text-literal mc-token-string-literal">&quot;intro&quot;</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">    </span><span class="mc-token mc-non-control-flow-keyword mc-token-mesh">mesh</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-identifier mc-token-identifier">circle</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-operator mc-token-assign">=</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">      </span><span class="mc-token mc-identifier mc-token-identifier mc-operator-invocation">center</span><span class="mc-token mc-punctuation mc-token-l-flower">{</span><span class="mc-token mc-argument-label mc-token-argument-label">pos:</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-numeric-literal mc-token-float-literal">1.4l</span><span class="mc-token mc-punctuation mc-token-r-flower">}</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">      </span><span class="mc-token mc-identifier mc-token-identifier mc-operator-invocation">color</span><span class="mc-token mc-punctuation mc-token-l-flower">{</span><span class="mc-token mc-argument-label mc-token-argument-label">col:</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-identifier mc-token-identifier">BLUE</span><span class="mc-token mc-punctuation mc-token-r-flower">}</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">      </span><span class="mc-token mc-identifier mc-token-identifier mc-function-invocation">Circle</span><span class="mc-token mc-punctuation mc-token-l-paren">(</span><span class="mc-token mc-numeric-literal mc-token-float-literal">0.4</span><span class="mc-token mc-punctuation mc-token-r-paren">)</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">    </span><span class="mc-token mc-non-control-flow-keyword mc-token-mesh">mesh</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-identifier mc-token-identifier">label</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-operator mc-token-assign">=</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">      </span><span class="mc-token mc-identifier mc-token-identifier mc-operator-invocation">center</span><span class="mc-token mc-punctuation mc-token-l-flower">{</span><span class="mc-token mc-argument-label mc-token-argument-label">pos:</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-numeric-literal mc-token-float-literal">1.4l</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-operator mc-token-plus">+</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-numeric-literal mc-token-float-literal">0.75d</span><span class="mc-token mc-punctuation mc-token-r-flower">}</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">      </span><span class="mc-token mc-identifier mc-token-identifier mc-function-invocation">Text</span><span class="mc-token mc-punctuation mc-token-l-paren">(</span><span class="mc-token mc-argument-label mc-token-argument-label">text:</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-text-literal mc-token-string-literal">&quot;hello&quot;</span><span class="mc-token mc-operator mc-token-comma">,</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-numeric-literal mc-token-float-literal">0.65</span><span class="mc-token mc-punctuation mc-token-r-paren">)</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">    </span><span class="mc-token mc-control-flow mc-token-play">play</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-punctuation mc-token-l-bracket">[</span><span class="mc-token mc-identifier mc-token-identifier mc-function-invocation">Write</span><span class="mc-token mc-punctuation mc-token-l-paren">(</span><span class="mc-token mc-numeric-literal mc-token-float-literal">0.9</span><span class="mc-token mc-operator mc-token-comma">,</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-punctuation mc-token-l-bracket">[</span><span class="mc-token mc-operator mc-token-reference">&amp;</span><span class="mc-token mc-identifier mc-token-identifier">label</span><span class="mc-token mc-punctuation mc-token-r-bracket">]</span><span class="mc-token mc-punctuation mc-token-r-paren">)</span><span class="mc-token mc-operator mc-token-comma">,</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-identifier mc-token-identifier mc-function-invocation">Fade</span><span class="mc-token mc-punctuation mc-token-l-paren">(</span><span class="mc-token mc-numeric-literal mc-token-float-literal">0.9</span><span class="mc-token mc-operator mc-token-comma">,</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-punctuation mc-token-l-bracket">[</span><span class="mc-token mc-operator mc-token-reference">&amp;</span><span class="mc-token mc-identifier mc-token-identifier">circle</span><span class="mc-token mc-punctuation mc-token-r-bracket">]</span><span class="mc-token mc-punctuation mc-token-r-paren">)</span><span class="mc-token mc-punctuation mc-token-r-bracket">]</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-non-control-flow-keyword mc-token-slide">slide</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-text-literal mc-token-string-literal">&quot;transform&quot;</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">    </span><span class="mc-token mc-identifier mc-token-identifier">circle</span><span class="mc-token mc-operator mc-token-dot">.</span><span class="mc-token mc-identifier mc-token-identifier">pos</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-operator mc-token-assign">=</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-numeric-literal mc-token-float-literal">1.4r</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">    </span><span class="mc-token mc-identifier mc-token-identifier">circle</span><span class="mc-token mc-operator mc-token-dot">.</span><span class="mc-token mc-identifier mc-token-identifier">col</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-operator mc-token-assign">=</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-identifier mc-token-identifier">ORANGE</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">    </span><span class="mc-token mc-identifier mc-token-identifier">label</span><span class="mc-token mc-operator mc-token-dot">.</span><span class="mc-token mc-identifier mc-token-identifier">pos</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-operator mc-token-assign">=</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-numeric-literal mc-token-float-literal">1.4r</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-operator mc-token-plus">+</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-numeric-literal mc-token-float-literal">0.75d</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">    </span><span class="mc-token mc-identifier mc-token-identifier">label</span><span class="mc-token mc-operator mc-token-dot">.</span><span class="mc-token mc-identifier mc-token-identifier">text</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-operator mc-token-assign">=</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-text-literal mc-token-string-literal">&quot;world&quot;</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">    </span><span class="mc-token mc-control-flow mc-token-play">play</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-identifier mc-token-identifier mc-function-invocation">Trans</span><span class="mc-token mc-punctuation mc-token-l-paren">(</span><span class="mc-token mc-numeric-literal mc-token-float-literal">1.2</span><span class="mc-token mc-punctuation mc-token-r-paren">)</span></code></pre></div>
+  </div>
+</figure><h2 id="what-works-differently"><a class="header" href="#what-works-differently">What Works Differently</a></h2><h3 id="you-change-state-then-play"><a class="header" href="#you-change-state-then-play">You change state, then play</a></h3><p>In Manim you hand objects to animations: <code>self.play(Transform(a, b))</code>. In Monocurl you assign the new value to a mesh first, and then <code>play</code> says how the screen should catch up. Each <code>mesh</code> has a leader, which your code reads and writes, and a follower, which is what gets drawn. Assigning to the leader changes nothing on screen until the next <code>play</code>. The <a href="/learn/03-animation.html">Animation lesson</a> covers this in detail.</p><p>Because of this, most scenes don't need to name what they animate. <code>play Lerp(1)</code> animates every mesh you changed since the last <code>play</code>. When you want only some of them, pass references, as in <code>play Lerp(1, [&amp;circle])</code>.</p><h3 id="labeled-arguments-instead-of-value-trackers"><a class="header" href="#labeled-arguments-instead-of-value-trackers">Labeled arguments instead of value trackers</a></h3><p>When you build a mesh with labeled arguments, as in <code>Circle(radius: 0.35)</code>, Monocurl remembers the call. Writing <code>ball.radius = 0.6</code> edits that one argument and rebuilds the mesh, and <code>Lerp</code> then interpolates each argument from its old value to the new one. This covers most of what <code>.animate</code> and <code>ValueTracker</code> are used for in Manim.</p><div class="code-shell" data-language="python"><button class="code-copy" type="button" data-copy-code data-i18n="copy.copy">Copy</button><pre class="code-block"><code>r = ValueTracker(0.35)
+ball = always_redraw(lambda: Circle(radius=r.get_value(), color=BLUE))
+self.add(ball)
+self.play(r.animate.set_value(0.6))</code></pre></div><div class="code-shell" data-language="mcl"><button class="code-copy" type="button" data-copy-code data-i18n="copy.copy">Copy</button><pre class="code-block"><code><span class="mc-token mc-non-control-flow-keyword mc-token-mesh">mesh</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-identifier mc-token-identifier">ball</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-operator mc-token-assign">=</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-identifier mc-token-identifier mc-operator-invocation">color</span><span class="mc-token mc-punctuation mc-token-l-flower">{</span><span class="mc-token mc-identifier mc-token-identifier">BLUE</span><span class="mc-token mc-punctuation mc-token-r-flower">}</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-identifier mc-token-identifier mc-function-invocation">Circle</span><span class="mc-token mc-punctuation mc-token-l-paren">(</span><span class="mc-token mc-argument-label mc-token-argument-label">radius:</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-numeric-literal mc-token-float-literal">0.35</span><span class="mc-token mc-punctuation mc-token-r-paren">)</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-non-control-flow-keyword mc-token-slide">slide</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">    </span><span class="mc-token mc-identifier mc-token-identifier">ball</span><span class="mc-token mc-operator mc-token-dot">.</span><span class="mc-token mc-identifier mc-token-identifier">radius</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-operator mc-token-assign">=</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-numeric-literal mc-token-float-literal">0.6</span><span class="mc-token mc-whitespace mc-token-newline">
+</span><span class="mc-token mc-whitespace mc-token-whitespace">    </span><span class="mc-token mc-control-flow mc-token-play">play</span><span class="mc-token mc-whitespace mc-token-whitespace"> </span><span class="mc-token mc-identifier mc-token-identifier mc-function-invocation">Lerp</span><span class="mc-token mc-punctuation mc-token-l-paren">(</span><span class="mc-token mc-numeric-literal mc-token-integer-literal">1</span><span class="mc-token mc-punctuation mc-token-r-paren">)</span></code></pre></div><p>When many meshes depend on one value, declare it with <code>param</code> and read it with <code>$</code>, for example <code>Circle($radius)</code>. Animating the param redraws everything that reads it, and top-level params also show up as sliders in presentation mode. See <a href="/learn/06-advanced.html#stateful-values-and-parameters">Stateful Values And Parameters</a>.</p><h3 id="slides-and-presenting-are-built-in"><a class="header" href="#slides-and-presenting-are-built-in">Slides and presenting are built in</a></h3><p>A Manim scene usually becomes one video, and presenting it as slides takes a plugin such as manim-slides. In Monocurl, <code>slide</code> is part of the language. Press <code>Cmd/Ctrl-P</code> to present: each slide boundary becomes a pause, and you can drag params live in front of an audience. The same file still exports to <code>.mp4</code> or <code>.png</code>.</p><h3 id="you-preview-instead-of-re-rendering"><a class="header" href="#you-preview-instead-of-re-rendering">You preview instead of re-rendering</a></h3><p>With Manim you edit, render, and watch the output. Monocurl re-runs the scene as you type and shows the frame at the current point of the timeline, so you can jump to the fourth slide and check one animation without rendering the first three. If you prefer the command line, <code>monocurl video scene.mcs</code> and <code>monocurl image scene.mcs</code> render without opening the editor.</p><h3 id="it-is-not-python"><a class="header" href="#it-is-not-python">It is not Python</a></h3><p>Monocurl scenes use the Monocurl language, not Python. It has lambdas, lists, maps, loops, and operators like <code>fill{...}</code> and <code>center{...}</code> that read right to left as a pipeline. You can't import NumPy or other Python packages, so if a scene depends on scientific Python, Manim is still the better tool. The <a href="/learn/01-language.html">Language Basics lesson</a> is a quick reference for the syntax.</p><h2 id="questions"><a class="header" href="#questions">Questions</a></h2><h3 id="is-monocurl-a-fork-of-manim"><a class="header" href="#is-monocurl-a-fork-of-manim">Is Monocurl a fork of Manim?</a></h3><p>No. Monocurl is written from scratch in Rust, with its own language, editor, and renderer. It shares Manim's goal of making math animations with code.</p><h3 id="can-i-use-python-libraries"><a class="header" href="#can-i-use-python-libraries">Can I use Python libraries?</a></h3><p>No. If you need NumPy, SciPy, or another Python package inside a scene, Manim is a better fit.</p><h3 id="does-it-replace-manim-slides"><a class="header" href="#does-it-replace-manim-slides">Does it replace manim-slides?</a></h3><p>For most uses, yes. Every <code>slide</code> block is a stop in presentation mode, and top-level params become sliders you can drag while presenting.</p><h3 id="is-it-free"><a class="header" href="#is-it-free">Is it free?</a></h3><p>Yes. Monocurl is free and open source under the MIT license, and runs on macOS, Windows, and Linux. <a href="/download/">Download it here</a>, then start with the <a href="/learn/00-overview.html">Overview lesson</a>.</p>
+  <nav class="footer-buttons"><span></span><a class="footer-button" href="/learn/00-overview.html">Start the lessons →</a></nav>
+</article></main></div>
+  <aside class="toc-panel"><p class="toc-title" data-i18n="toc.on_this_page">On this page</p><a class="toc-h2 active" href="#concepts-at-a-glance">Concepts At A Glance</a><a class="toc-h2" href="#the-same-scene-in-both">The Same Scene In Both</a><a class="toc-h2" href="#what-works-differently">What Works Differently</a><a class="toc-h3" href="#you-change-state-then-play">You change state, then play</a><a class="toc-h3" href="#labeled-arguments-instead-of-value-trackers">Labeled arguments instead of value trackers</a><a class="toc-h3" href="#slides-and-presenting-are-built-in">Slides and presenting are built in</a><a class="toc-h3" href="#you-preview-instead-of-re-rendering">You preview instead of re-rendering</a><a class="toc-h3" href="#it-is-not-python">It is not Python</a><a class="toc-h2" href="#questions">Questions</a><a class="toc-h3" href="#is-monocurl-a-fork-of-manim">Is Monocurl a fork of Manim?</a><a class="toc-h3" href="#can-i-use-python-libraries">Can I use Python libraries?</a><a class="toc-h3" href="#does-it-replace-manim-slides">Does it replace manim-slides?</a><a class="toc-h3" href="#is-it-free">Is it free?</a></aside>
+</div>
+  <footer class="site-footer">
+    <nav aria-label="footer">
+      <a href="/coming-from-manim/">Coming from Manim</a>
+      <a href="/gallery/" data-i18n="nav.gallery">Gallery</a>
+      <a href="/learn/00-overview.html" data-i18n="nav.learn">Learn</a>
+      <a href="/docs/" data-i18n="nav.docs">Docs</a>
+      <a href="https://www.monocurl.com/monocurl-essays/">Essays</a>
+      <a href="/download/" data-i18n="nav.download">Download</a>
+      <a href="https://github.com/monocurl/monocurl">GitHub</a>
+      <a href="https://discord.gg/7g94JR3SAD">Discord</a>
+    </nav>
+    <p>Monocurl is free and open source under the MIT license.</p>
+  </footer>
+  <script>
+document.addEventListener('click', async (event) => {
+  const button = event.target.closest('[data-copy-code]');
+  if (!button) return;
+
+  const block = button.closest('.code-shell');
+  const code = block && block.querySelector('code');
+  if (!code) return;
+
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    button.textContent = window.MonocurlI18n?.text('copy.copied') || 'Copied';
+    window.setTimeout(() => { button.textContent = window.MonocurlI18n?.text('copy.copy') || 'Copy'; }, 1200);
+  } catch (_) {
+    button.textContent = window.MonocurlI18n?.text('copy.failed') || 'Failed';
+    window.setTimeout(() => { button.textContent = window.MonocurlI18n?.text('copy.copy') || 'Copy'; }, 1200);
+  }
+});
+
+const linuxInstallCommand = document.querySelector('[data-linux-install-command]');
+if (linuxInstallCommand) {
+  const servingOrigin =
+    window.location.protocol === 'http:' || window.location.protocol === 'https:'
+      ? window.location.origin
+      : 'https://www.monocurl.com';
+  linuxInstallCommand.textContent = `curl -f ${servingOrigin}/download/install.sh | sh`;
+}
+
+const tocLinks = Array.from(document.querySelectorAll('.toc-panel a[href^="#"]'));
+const tocTargets = tocLinks
+  .map((link) => [link, document.getElementById(decodeURIComponent(link.hash.slice(1)))])
+  .filter((pair) => pair[1]);
+
+function setActiveToc(id) {
+  for (const link of tocLinks) {
+    const active = decodeURIComponent(link.hash.slice(1)) === id;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+if (tocTargets.length > 0) {
+  setActiveToc(tocTargets[0][1].id);
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+    if (visible) setActiveToc(visible.target.id);
+  }, { rootMargin: '-18% 0px -68% 0px', threshold: [0, 1] });
+
+  for (const [, target] of tocTargets) observer.observe(target);
+}
+</script>
+</body>
+</html>
