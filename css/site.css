@@ -771,6 +771,66 @@ img, video { max-width: 100%; display: block; }
   line-height: 1.6;
 }
 
+/* ── Editors and agents (home) ─────────────────────────────────────────────── */
+.connect {
+  width: min(100%, 1120px);
+  margin: 0 auto clamp(10rem, 22vh, 16rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.connect h2 {
+  margin: 0.4rem 0 0.7rem;
+  color: var(--fg);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.connect-copy p:not(.eyebrow) {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.connect-link {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.connect-link::after { content: " →"; }
+.connect-link:hover { text-decoration: underline; }
+
+.connect-terminal {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-left: 2px solid color-mix(in srgb, var(--accent), var(--border) 35%);
+  background: var(--surface);
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.connect-terminal p {
+  margin: 0;
+  white-space: pre;
+  color: var(--fg);
+}
+
+.connect-terminal p:nth-child(3) { margin-top: 0.8rem; }
+.connect-comment { color: var(--muted); }
+.connect-prompt { color: var(--accent); margin-right: 0.5ch; }
+.connect-output { color: var(--muted); }
+
+@media (max-width: 860px) {
+  .connect { grid-template-columns: minmax(0, 1fr); }
+}
+
 .feature-demo {
   margin: 1rem 0 0;
   border: 1px solid var(--border2);

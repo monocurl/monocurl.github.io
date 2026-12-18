@@ -93,6 +93,21 @@
       <p data-i18n="home.design.text">The language and editor are designed to be a complete and elegant solution for making programmatic animations.</p>
     </article>
   </section>
+  <section class="connect" aria-labelledby="connect-title">
+    <div class="connect-copy">
+      <p class="eyebrow" data-i18n="home.connect.eyebrow">editors and agents</p>
+      <h2 id="connect-title" data-i18n="home.connect.title">Bring your own editor and AI agent</h2>
+      <p data-i18n="home.connect.text">The app shares its errors, print output and live preview with other programs. Let Claude Code, Codex or Cursor write a scene, check it and look at the frames, or type in Vim, Helix or VS Code while the preview follows.</p>
+      <a class="connect-link" href="/learn/05-ai-development.html" data-i18n="home.connect.link">Editors and AI agents</a>
+    </div>
+    <div class="connect-terminal" aria-label="example commands" data-i18n-aria-label="home.connect.commands_label">
+      <p><span class="connect-comment" data-i18n="home.connect.mcp_comment"># give an AI agent the docs and tools</span></p>
+      <p><span class="connect-prompt">$</span> claude mcp add monocurl -- npx -y @enigmurl/monocurl-mcp</p>
+      <p><span class="connect-comment" data-i18n="home.connect.cli_comment"># errors from the running app, in any editor</span></p>
+      <p><span class="connect-prompt">$</span> monocurl live diagnostics scene.mcs --end</p>
+      <p class="connect-output">scene.mcs:12:5: error: index 5 is out of bounds for a list of length 2</p>
+    </div>
+  </section>
   <section class="workbench">
     <div class="workbench-top">
       <span>scene.mcl</span>
@@ -114,7 +129,7 @@
   <section class="home-lists">
     <div>
       <p class="eyebrow" data-i18n="home.lessons">lessons</p>
-      <nav class="link-stack"><a href="/learn/00-overview.html"><span>01</span>Overview</a><a href="/learn/01-language.html"><span>02</span>Language Basics</a><a href="/learn/02-meshes.html"><span>03</span>Meshes And Operators</a><a href="/learn/03-animation.html"><span>04</span>Animation Basics</a><a href="/learn/04-parallel.html"><span>05</span>Parallel Animations</a><a href="/learn/05-ai-development.html"><span>06</span>AI Development</a><a href="/learn/06-advanced.html"><span>07</span>Advanced Topics</a></nav>
+      <nav class="link-stack"><a href="/learn/00-overview.html"><span>01</span>Overview</a><a href="/learn/01-language.html"><span>02</span>Language Basics</a><a href="/learn/02-meshes.html"><span>03</span>Meshes And Operators</a><a href="/learn/03-animation.html"><span>04</span>Animation Basics</a><a href="/learn/04-parallel.html"><span>05</span>Parallel Animations</a><a href="/learn/05-ai-development.html"><span>06</span>Editors and AI Agents</a><a href="/learn/06-advanced.html"><span>07</span>Advanced Topics</a></nav>
     </div>
     <div>
       <p class="eyebrow" data-i18n="home.docs">docs</p>

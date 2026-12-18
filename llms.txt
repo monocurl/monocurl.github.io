@@ -4,5 +4,7 @@
 
 - [Monocurl home](https://www.monocurl.com/): overview, gallery and downloads
 - [Language lessons](https://www.monocurl.com/learn/): how to write Monocurl scenes
+- [Editors and AI agents](https://www.monocurl.com/learn/05-ai-development.html): the Monocurl MCP server (`npx -y @enigmurl/monocurl-mcp`) gives agents the docs plus tools to check and render scenes; the desktop app's live bridge shares errors, print output and playback with editors and scripts
+- [Live bridge protocol](https://github.com/monocurl/monocurl/blob/main/docs/live-protocol.md): JSON-RPC over a local socket for editor plugins and language servers
 - [Coming from Manim](https://www.monocurl.com/coming-from-manim/): how Manim concepts (Scene, Mobject, self.play, Transform, ValueTracker, manim-slides) map to Monocurl
 - [Monocurl Essays](https://www.monocurl.com/monocurl-essays/llms.txt): free visual math lessons (algebra through calculus, probability, physics, machine learning), each available as plain markdown
